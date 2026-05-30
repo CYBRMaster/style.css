@@ -1,0 +1,365 @@
+/* ElegantFin – Modernized Core Variables */
+
+:root {
+    /* Theme Info */
+    --elegantFinFooterText: "ElegantFin v25.12.31";
+    color-scheme: dark;
+
+    /* Colors – Base */
+    --color-dark-1: #111827;
+    --color-dark-2: #1d2635;
+    --color-header: rgba(30, 40, 54, .8);
+    --color-drawer: rgba(30, 40, 54, .9);
+
+    /* Borders */
+    --border-color: hsl(214, 13%, 32%);
+    --border-color-dark: hsl(214, 13%, 22%);
+    --border-color-light: hsla(0, 0%, 100%, .2);
+
+    /* Accent Colors */
+    --accent: rgb(117, 111, 226);
+    --accent-active: rgba(119, 91, 244, .9);
+
+    /* Text */
+    --text: rgb(209, 213, 219);
+    --text-dim: rgb(156, 163, 175);
+
+    /* Buttons */
+    --btn-play: rgb(41, 154, 93);
+    --btn-play-border: rgb(50, 167, 105);
+    --btn-delete: rgb(169, 29, 29);
+    --btn-delete-border: rgb(217, 84, 84);
+    --btn-submit: rgb(61, 54, 178);
+    --btn-submit-border: rgb(117, 111, 226);
+
+    /* Gradients */
+    --gradient-bg: linear-gradient(0deg, var(--color-dark-1) 35%, var(--color-dark-2));
+    --gradient-card: linear-gradient(0deg, var(--color-dark-1), 25%, var(--color-dark-2));
+    --gradient-header: linear-gradient(180deg, rgba(30,40,54,.95) 30%, 55%, transparent 90%);
+
+    /* Radius */
+    --radius-lg: 1em;
+    --radius-md: .5em;
+    --radius-sm: .375em;
+
+    /* Shadows */
+    --shadow: .1em .1em .15em rgba(0,0,0,.3);
+
+    /* Blur */
+    --blur-sm: blur(2px);
+    --blur-md: blur(5px);
+    --blur-lg: blur(10px);
+    --blur-xl: blur(20px);
+
+    /* Layout */
+    --side-padding: 3.3%;
+    --item-gap: 1em;
+    --appbar-height: 5em;
+}
+/* ---------------------------------------------------
+   GLOBAL BASE STYLES – Modern & Clean
+--------------------------------------------------- */
+
+html {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 425;
+    font-style: normal;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    --primaryItemPageNegativeSpace: 14vh;
+    --secondaryItemPageNegativeSpace: 60vh;
+    --clearLogoBottomSpace: 11em;
+}
+
+/* Audio Player pushes layout */
+.layout-desktop > body:has(> audio[src]) {
+    --primaryItemPageNegativeSpace: calc(14vh + 5em);
+    --secondaryItemPageNegativeSpace: calc(60vh + 5em);
+}
+
+/* Mobile adjustments */
+.layout-mobile {
+    --item-gap: 0;
+    --gradient-header: var(--gradient-header-alt);
+    --blur-xl: blur(12px);
+}
+
+.layout-mobile > body {
+    --secondaryItemPageNegativeSpace: 45vh;
+}
+
+/* Material Icons */
+@font-face {
+    font-family: "Material Icons Round";
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/materialsymbolsrounded/v267/sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190Fjzag.woff2)
+         format("woff2");
+}
+
+.material-icons {
+    font-family: var(--iconPack) !important;
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "liga";
+    font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 48;
+}
+
+.material-icons.info_outline:before {
+    content: "\e88e";
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
+}
+
+/* Footer */
+.dashboardFooter {
+    font-family: "Noto Sans", serif;
+    transition: transform 50ms;
+}
+
+.dashboardFooter::after {
+    content: var(--elegantFinFooterText);
+    font-size: .8em;
+    color: var(--border-color);
+    display: grid;
+    width: 100%;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* Text selection */
+::selection {
+    background: var(--accent-active);
+}
+/* ---------------------------------------------------
+   CARD SYSTEM – Modern & Clean
+--------------------------------------------------- */
+
+.cardScalable {
+    border-radius: var(--radius-lg);
+    border: var(--border-color-dark) solid .12em;
+    overflow: hidden;
+    box-shadow: 0 0 .25em rgba(0,0,0,.4);
+    transition: transform .15s ease;
+}
+
+.layout-mobile .cardScalable {
+    border: var(--border-color) solid .06em;
+}
+
+.visualCardBox {
+    background-color: var(--color-header);
+    border-radius: var(--radius-lg);
+    border: .06em solid var(--border-color);
+    overflow: hidden;
+}
+
+.visualCardBox .cardScalable {
+    border-width: 0 0 .06em 0;
+    border-color: var(--border-color-dark);
+}
+
+/* Hover effects */
+.card-hoverable:hover .cardScalable {
+    transform: scale(1.02);
+    border-color: white;
+}
+
+.card-hoverable:hover .cardImageContainer {
+    transform: scale(1.025);
+}
+
+.card-hoverable .cardScalable:active {
+    transform: scale(1);
+}
+
+/* Overlay */
+.cardOverlayContainer {
+    transition: .5s;
+    background: rgba(255,255,255,.05);
+}
+
+.cardOverlayContainer:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, transparent, white 50%, transparent);
+    opacity: .15;
+    transition: .5s;
+}
+
+.card-hoverable:hover .cardOverlayContainer:after {
+    opacity: 0;
+}
+
+/* Play button */
+.cardOverlayFab-primary {
+    background-color: var(--btn-play) !important;
+    color: white;
+    border: .06em solid var(--btn-play-border);
+    font-size: 75%;
+    box-shadow: var(--shadow);
+}
+/* ---------------------------------------------------
+   BACKDROP & DETAIL PAGE – Modern & Clean
+--------------------------------------------------- */
+
+.itemBackdrop {
+    display: block !important;
+}
+
+.layout-desktop .itemBackdrop {
+    height: calc(100vh - 27vh - var(--primaryItemPageNegativeSpace));
+}
+
+.layout-mobile .itemBackdrop {
+    position: sticky;
+    top: -30%;
+    height: 45vh;
+    mask: linear-gradient(180deg, rgba(0,0,0,.8), 75%, transparent);
+    animation: fadeDown .5s ease-out forwards;
+}
+
+@keyframes fadeDown {
+    from { transform: translateY(-2em); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Detail Logo */
+.detailLogo {
+    display: var(--clearLogoVisibility);
+    width: 40%;
+    height: 25vh;
+    position: absolute;
+    left: 30%;
+    transform: translateY(-100%);
+}
+
+/* Mobile Logo */
+.layout-mobile .detailLogo {
+    top: 45vh;
+    width: calc(100vw - 2em);
+    max-height: 17vh;
+    animation: logoUp 1s ease-out forwards;
+}
+
+@keyframes logoUp {
+    from { transform: translateY(-90%); opacity: 0; }
+    to   { transform: translateY(-100%); opacity: 1; }
+}
+/* ---------------------------------------------------
+   PROGRESS & SLIDERS – Modern & Clean
+--------------------------------------------------- */
+
+.itemProgressBar {
+    backdrop-filter: var(--blur-lg);
+    background-color: rgba(128,128,128,.5);
+    height: .35em;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.itemProgressBarForeground {
+    background-color: var(--text-dim);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.playbackProgress > div {
+    background-color: var(--accent);
+}
+
+.mdl-slider-background-flex {
+    height: .4em;
+    border-radius: var(--radius-md);
+    background: rgba(128,128,128,.5);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    background: white;
+    width: 4px;
+    height: .4em;
+}
+/* ---------------------------------------------------
+   BACKGROUND SYSTEM – Modern & Clean
+--------------------------------------------------- */
+
+.backgroundContainer,
+.backdropContainer {
+    background: var(--gradient-bg);
+}
+
+.backdropImage:before {
+    transform: scale(1.1);
+    filter: var(--blur-xl);
+}
+
+.backdropImage:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    height: 80vh;
+    mask: linear-gradient(180deg, black 75%, transparent);
+}
+
+.appfooter {
+    background-color: var(--color-header);
+    backdrop-filter: var(--blur-xl);
+}
+/* ---------------------------------------------------
+   BUTTONS & MISC – Modern & Clean
+--------------------------------------------------- */
+
+.emby-button.show-focus:focus {
+    background-color: var(--accent) !important;
+    color: white !important;
+}
+
+.mediaInfoOfficialRating {
+    border: .06em solid var(--border-color);
+    color: var(--text);
+    font-size: .75em;
+    font-weight: 600;
+}
+
+.starIcon {
+    background: linear-gradient(to right, #90cea1, #01b4e4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* ---------------------------------------------------
+   RESPONSIVE CARD GRID – Modern & Clean
+--------------------------------------------------- */
+
+.card {
+    --effectiveWidth: calc(99vw - (var(--side-padding) * 2));
+    --cardWidth: calc(var(--effectiveWidth) / var(--cardCount) - var(--item-gap));
+    width: var(--cardWidth) !important;
+    padding: .375em;
+    transition: width .5s;
+}
+
+.layout-mobile .card {
+    --cardWidth: calc(var(--effectiveWidth) / var(--cardCount));
+}
+/* ---------------------------------------------------
+   ANIMATIONS – Modern & Clean
+--------------------------------------------------- */
+
+@keyframes fadeUp {
+    from { transform: translateY(2em); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeDown {
+    from { transform: translateY(-2em); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
